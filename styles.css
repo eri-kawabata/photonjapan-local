@@ -1,0 +1,2244 @@
+/* リセット & ベーススタイル */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #2c2c2c;
+    --secondary-color: #4a4a4a;
+    --accent-color: #D3532F;
+    --accent-hover: #b84525;
+    --text-color: #333333;
+    --text-light: #666666;
+    --bg-color: #ffffff;
+    --bg-light: #f8f8f8;
+    --bg-section: #fafafa;
+    --border-color: #e0e0e0;
+    --header-bg: #ffffff;
+    --footer-bg: #D3532F;
+    --footer-color: #D3532F;
+    --max-width: 1200px;
+    --spacing: 2rem;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+    color: var(--text-color);
+    line-height: 1.6;
+    background-color: var(--bg-color);
+    padding-bottom: 84px; /* フッターの高さ分（パディング12px×2 + 画像60px = 84px） */
+}
+
+.container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* スキップリンク */
+.skip-link {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: var(--primary-color);
+    color: white;
+    padding: 8px;
+    text-decoration: none;
+    z-index: 100;
+}
+
+.skip-link:focus {
+    top: 0;
+}
+
+/* ヘッダー */
+.header {
+    background-color: var(--header-bg);
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.header-top {
+    background-color: #f5f5f5;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.header-top .container {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.language-switcher {
+    font-size: 0.875rem;
+    margin-right: 1rem;
+}
+
+.header-top {
+    position: relative;
+}
+
+.lang-link {
+    color: var(--text-light);
+    text-decoration: none;
+    padding: 0 0.5rem;
+    transition: color 0.3s;
+}
+
+.lang-link:hover,
+.lang-link.active {
+    color: var(--accent-color);
+}
+
+.lang-separator {
+    color: var(--text-light);
+    margin: 0 0.25rem;
+}
+
+/* Google Translate スタイル調整 */
+#google_translate_element {
+    display: none !important;
+}
+
+.goog-te-banner-frame {
+    display: none !important;
+}
+
+.goog-te-balloon-frame {
+    display: none !important;
+}
+
+body {
+    top: 0 !important;
+}
+
+/* goog-te-comboは非表示にするが、JavaScriptから操作可能にする */
+.goog-te-combo {
+    position: absolute;
+    left: -9999px;
+    opacity: 0;
+    pointer-events: none;
+    width: 1px;
+    height: 1px;
+}
+
+.header-main {
+    padding: 1rem 0;
+}
+
+.header-main .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    margin: 0;
+    padding: 0;
+    line-height: 1;
+}
+
+.logo-img {
+    height: 25px;
+    width: auto;
+    display: block;
+    object-fit: contain;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.nav-menu a {
+    color: var(--text-color);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.3s;
+    position: relative;
+}
+
+.nav-menu a:hover {
+    color: var(--accent-color);
+}
+
+.nav-menu a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--accent-color);
+    transition: width 0.3s;
+}
+
+.nav-menu a:hover::after {
+    width: 100%;
+}
+
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+    gap: 4px;
+}
+
+.menu-toggle span {
+    width: 25px;
+    height: 2px;
+    background-color: var(--primary-color);
+    transition: all 0.3s;
+}
+
+/* ヒーローセクション */
+.hero {
+    color: white;
+    padding: 8rem 0;
+    text-align: center;
+    position: relative;
+    min-height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.hero-slider {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.hero-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out;
+}
+
+.hero-slide.active {
+    opacity: 1;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.1); /* 非常に薄いオーバーレイで写真を鮮明に */
+    z-index: 2;
+}
+
+.hero .container {
+    position: relative;
+    z-index: 3;
+}
+
+.hero-title {
+    font-size: 4rem;
+    font-weight: bold;
+    margin: 0 0 1rem 0;
+    text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.8), 0 0 20px rgba(0, 0, 0, 0.5); /* より強い影で視認性を確保 */
+    letter-spacing: 0.1em;
+}
+
+.hero-tagline {
+    font-size: 1.8rem;
+    margin: 0;
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.8), 0 0 15px rgba(0, 0, 0, 0.5); /* より強い影で視認性を確保 */
+    font-weight: 300;
+    letter-spacing: 0.05em;
+}
+
+/* セクション共通スタイル */
+.section {
+    padding: 4rem 0;
+    opacity: 0;
+    transform: translateY(15px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.section.fade-in {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 控えめなフェードインアニメーション */
+.fade-in-up {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+}
+
+.fade-in-up.animated {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.section:nth-child(even) {
+    background-color: var(--bg-section);
+}
+
+.section-title {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-top: 0;
+    margin-bottom: 1rem;
+    color: var(--primary-color);
+    text-align: center;
+    letter-spacing: 0.1em;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", "MS PGothic", sans-serif;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: var(--text-light);
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", "MS PGothic", sans-serif;
+}
+
+/* About セクション */
+.about-section {
+    position: relative;
+    background-color: white;
+    overflow: hidden;
+}
+
+.about-section::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 1200px;
+    height: 600px;
+    background-image: url('image/toplogo-e1613539492585.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    opacity: 0.05;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.about-section .container {
+    position: relative;
+    z-index: 1;
+    text-align: left;
+}
+
+.about-subtitle {
+    text-align: center;
+    color: var(--text-light);
+    font-size: 0.95rem;
+    margin-bottom: 0.5rem;
+    position: relative;
+    z-index: 1;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", "MS PGothic", sans-serif;
+}
+
+.about-title {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-top: 0;
+    margin-bottom: 3rem;
+    color: var(--primary-color);
+    text-align: center;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", "MS PGothic", sans-serif;
+    letter-spacing: 0.1em;
+    position: relative;
+    z-index: 1;
+}
+
+.about-content {
+    max-width: 800px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+    text-align: left !important;
+}
+
+.about-content p {
+    margin-bottom: 1.5rem;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: var(--text-color);
+    text-align: left;
+}
+
+.about-content .about-officers {
+    margin-top: 2rem;
+    margin-bottom: 0;
+    font-weight: normal;
+    text-align: right !important;
+    font-size: 1rem;
+    color: var(--text-color);
+}
+
+.about-officers {
+    margin-top: 2rem;
+    margin-bottom: 0;
+    font-weight: normal;
+    text-align: left !important;
+    font-size: 1rem;
+    color: var(--text-color);
+    display: block;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0;
+    direction: ltr;
+    position: relative;
+    z-index: 1;
+}
+
+/* Mission セクション（全幅） */
+.mission-section {
+    position: relative;
+    width: 100%;
+    min-height: 400px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mission-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 200%; /* パララックス効果のために高さをさらに大きく（画像の下部まで表示可能） */
+    background-image: url('image/image-001.jpg');
+    background-size: cover;
+    background-position: center top; /* 初期位置は上部 */
+    background-repeat: no-repeat;
+    z-index: 1;
+    transform: translateZ(0);
+    will-change: transform;
+}
+
+.mission-background::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.3); /* シンプルな黒のオーバーレイ */
+}
+
+.mission-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    text-align: center;
+    padding: 4rem 0;
+}
+
+.mission-content h3 {
+    font-size: 2rem;
+    font-weight: bold;
+    color: white;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+    .mission-section {
+        min-height: 300px;
+    }
+    
+    .mission-content {
+        padding: 3rem 0;
+    }
+    
+    .mission-content h3 {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .mission-section {
+        min-height: 250px;
+    }
+    
+    .mission-content {
+        padding: 2rem 0;
+    }
+    
+    .mission-content h3 {
+        font-size: 1.2rem;
+    }
+}
+
+/* Service セクション */
+.service-subtitle {
+    text-align: center;
+    color: var(--text-light);
+    font-size: 0.95rem;
+    margin-bottom: 0.5rem;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", "MS PGothic", sans-serif;
+}
+
+.service-title {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-top: 0;
+    margin-bottom: 3rem;
+    color: var(--primary-color);
+    text-align: center;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", "MS PGothic", sans-serif;
+    letter-spacing: 0.1em;
+}
+
+.service-intro {
+    text-align: left;
+    max-width: 900px;
+    margin: 0 auto 3rem;
+    font-size: 1.05rem;
+    line-height: 1.8;
+}
+
+.services-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-top: 2rem;
+    max-width: 950px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.service-item {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    min-height: 150px;
+    opacity: 0;
+    transform: translateX(-30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.service-item.animate {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.service-box {
+    background-color: var(--accent-color);
+    color: white;
+    padding: 1.5rem;
+    width: 320px;
+    height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.service-box h3 {
+    font-size: 1.15rem;
+    font-weight: bold;
+    color: white;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.service-description {
+    flex: 1;
+    padding: 1.5rem 2rem;
+    background: white;
+    display: flex;
+    align-items: center;
+    border-left: 1px solid var(--border-color);
+}
+
+.service-description p {
+    color: var(--text-color);
+    line-height: 1.8;
+    font-size: 1.05rem;
+    margin: 0;
+}
+
+/* Press Release セクション */
+.press-list {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.press-item-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.press-item {
+    background: white;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    border-left: 4px solid var(--accent-color);
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+}
+
+.press-item:hover {
+    transform: translateX(5px);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.press-date {
+    font-weight: bold;
+    color: var(--accent-color);
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+}
+
+.press-content p {
+    color: var(--text-color);
+    line-height: 1.8;
+}
+
+.press-more {
+    text-align: center;
+    margin-top: 2rem;
+}
+
+.press-pagination {
+    margin-top: 3rem;
+    text-align: center;
+}
+
+.press-pagination .page-numbers {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    margin: 0 0.25rem;
+    background-color: white;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    color: var(--text-color);
+    text-decoration: none;
+    transition: all 0.3s;
+}
+
+.press-pagination .page-numbers:hover,
+.press-pagination .page-numbers.current {
+    background-color: var(--accent-color);
+    color: white;
+    border-color: var(--accent-color);
+}
+
+.press-pagination .page-numbers.first,
+.press-pagination .page-numbers.last {
+    font-weight: 600;
+    padding: 0.5rem 0.8rem;
+    min-width: 40px;
+    text-align: center;
+}
+
+.press-pagination .page-numbers.prev,
+.press-pagination .page-numbers.next {
+    font-weight: 500;
+    padding: 0.5rem 0.8rem;
+    min-width: 40px;
+    text-align: center;
+}
+
+/* Projects セクション */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin: 2rem 0;
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.project-card-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    cursor: pointer;
+}
+
+.project-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.project-new-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: var(--accent-color);
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    z-index: 10;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", "MS PGothic", sans-serif;
+    letter-spacing: 0.05em;
+}
+
+.project-image {
+    position: relative;
+    width: 100%;
+    padding-top: 75%; /* 4:3のアスペクト比 */
+    overflow: hidden;
+    background-color: var(--bg-light);
+}
+
+.project-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+
+.project-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.project-card:hover .project-img {
+    transform: scale(1.05);
+}
+
+.project-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+    padding: 1.5rem 1rem 1rem;
+    color: white;
+}
+
+.project-title {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin: 0;
+    color: white;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.projects-more {
+    text-align: center;
+    margin-top: 3rem;
+}
+
+.projects-list-btn {
+    display: inline-block;
+    background-color: var(--accent-color);
+    color: white;
+    padding: 1rem 2.5rem;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 600;
+    transition: background-color 0.3s, transform 0.2s;
+    box-shadow: 0 2px 4px rgba(211, 83, 47, 0.3);
+}
+
+.projects-list-btn:hover {
+    background-color: var(--accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(211, 83, 47, 0.4);
+}
+
+.projects-total-capacity {
+    text-align: center;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 2px solid var(--border-color);
+}
+
+.total-capacity-text {
+    font-size: 1.5rem;
+    color: var(--text-color);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", "MS PGothic", sans-serif;
+}
+
+.total-capacity-text strong {
+    font-size: 2rem;
+    color: var(--accent-color);
+    font-weight: bold;
+}
+
+/* プロジェクトモーダル */
+.project-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10000;
+}
+
+.project-modal.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(4px);
+}
+
+.modal-content {
+    position: relative;
+    background: white;
+    border-radius: 12px;
+    max-width: 800px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    z-index: 10001;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    animation: modalFadeIn 0.3s ease-out;
+}
+
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9) translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: rgba(255, 255, 255, 0.9);
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10002;
+    transition: all 0.3s;
+    color: var(--text-color);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.modal-close:hover {
+    background: var(--accent-color);
+    color: white;
+    transform: rotate(90deg);
+}
+
+.modal-project-image {
+    width: 100%;
+    height: 300px;
+    border-radius: 12px 12px 0 0;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.modal-project-info {
+    padding: 2rem;
+}
+
+.modal-project-title {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    margin-bottom: 1.5rem;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", "MS PGothic", sans-serif;
+}
+
+.modal-project-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.modal-meta-item {
+    display: flex;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.modal-meta-item:last-child {
+    border-bottom: none;
+}
+
+.modal-meta-label {
+    min-width: 120px;
+    font-weight: bold;
+    color: var(--text-color);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", "MS PGothic", sans-serif;
+}
+
+.modal-meta-value {
+    flex: 1;
+    color: var(--text-color);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", "MS PGothic", sans-serif;
+}
+
+/* プレスリリース詳細ページ */
+.press-detail-section {
+    padding: 4rem 0;
+}
+
+.press-detail {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.press-back {
+    margin-bottom: 2rem;
+}
+
+.press-detail-dates-top {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    align-items: center;
+}
+
+.press-date-value {
+    font-size: 1rem;
+    color: var(--text-color);
+    font-weight: 500;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", "MS PGothic", sans-serif;
+}
+
+.press-release-tag {
+    background-color: #dc3545;
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 4px;
+    font-size: 0.875rem;
+    font-weight: bold;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", "MS PGothic", sans-serif;
+}
+
+.press-release-tag-on-image {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    z-index: 10;
+}
+
+.press-detail-title {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    margin-bottom: 1.5rem;
+    line-height: 1.4;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", "MS PGothic", sans-serif;
+}
+
+.press-detail-image-wrapper {
+    position: relative;
+    margin-bottom: 2rem;
+}
+
+.press-detail-image {
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.press-main-image {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.press-detail-content {
+    margin-bottom: 2rem;
+    line-height: 1.8;
+    color: var(--text-color);
+    font-size: 1.05rem;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", "MS PGothic", sans-serif;
+}
+
+.press-detail-content p {
+    margin-bottom: 1.5rem;
+}
+
+.press-detail-title-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.press-detail-title-repeat {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--text-color);
+    flex: 1;
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", "MS PGothic", sans-serif;
+}
+
+.press-download-btn {
+    display: inline-block;
+    background-color: #dc3545;
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.3s, transform 0.2s;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", "MS PGothic", sans-serif;
+}
+
+.press-download-btn:hover {
+    background-color: #c82333;
+    transform: translateY(-2px);
+}
+
+.press-share-buttons {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: flex-start;
+}
+
+.press-share-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.75rem;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", "MS PGothic", sans-serif;
+    font-size: 0.85rem;
+}
+
+.press-share-x {
+    background-color: #000000;
+    color: white;
+    border: 1px solid #333333;
+}
+
+.press-share-x:hover {
+    background-color: #1a1a1a;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.press-share-facebook {
+    background-color: #1877F2;
+    color: white;
+}
+
+.press-share-facebook:hover {
+    background-color: #166fe5;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(24, 119, 242, 0.3);
+}
+
+.share-icon {
+    width: 16px;
+    height: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.share-text {
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+/* プロジェクト詳細ページ */
+.project-detail-section {
+    padding: 4rem 0;
+}
+
+.project-detail {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.project-back {
+    margin-bottom: 2rem;
+}
+
+.back-btn {
+    display: inline-block;
+    color: var(--text-color);
+    text-decoration: none;
+    font-size: 1rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    transition: all 0.3s;
+}
+
+.back-btn:hover {
+    background-color: var(--bg-light);
+    border-color: var(--accent-color);
+    color: var(--accent-color);
+}
+
+.project-detail-image {
+    margin-bottom: 2rem;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.project-main-image {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.project-main-image-placeholder {
+    width: 100%;
+    border-radius: 8px;
+}
+
+.project-detail-info {
+    background: white;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.project-detail-title {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--accent-color);
+}
+
+.project-detail-meta {
+    margin-bottom: 2rem;
+}
+
+.project-meta-item {
+    display: flex;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.project-meta-item:last-child {
+    border-bottom: none;
+}
+
+.meta-label {
+    font-weight: bold;
+    color: var(--text-color);
+    min-width: 150px;
+    flex-shrink: 0;
+}
+
+.meta-value {
+    color: var(--text-color);
+    flex: 1;
+}
+
+.project-detail-content {
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border-color);
+    line-height: 1.8;
+    color: var(--text-color);
+}
+
+.project-detail-content p {
+    margin-bottom: 1rem;
+}
+
+@media (max-width: 768px) {
+    .project-detail-title {
+        font-size: 1.5rem;
+    }
+    
+    .project-meta-item {
+        flex-direction: column;
+    }
+    
+    .meta-label {
+        margin-bottom: 0.5rem;
+    }
+}
+
+/* Company & Group セクション */
+.info-table {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    border-collapse: collapse;
+    background: var(--bg-section);
+}
+
+.company-section .info-table {
+    background: white;
+}
+
+.info-table th {
+    background-color: transparent;
+    color: var(--text-color);
+    padding: 1rem 1rem 1rem 0;
+    text-align: left;
+    width: 30%;
+    font-weight: normal;
+}
+
+.info-table td {
+    padding: 1rem 0;
+}
+
+.info-table tr {
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.info-table tr:last-child {
+    border-bottom: none;
+}
+
+.info-table a {
+    color: var(--accent-color);
+    text-decoration: none;
+}
+
+.info-table a:hover {
+    text-decoration: underline;
+}
+
+.group-section {
+    background-color: var(--bg-section);
+}
+
+.group-companies {
+    display: grid;
+    gap: 3rem;
+    margin-top: 2rem;
+}
+
+.group-company {
+    background: transparent;
+    padding: 0;
+}
+
+/* Access セクション */
+.access-content {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.access-info-card {
+    background: white;
+    border-radius: 8px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+}
+
+.access-info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.access-label {
+    font-weight: bold;
+    color: var(--accent-color);
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--accent-color);
+}
+
+.access-value {
+    color: var(--text-color);
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+.map-container {
+    width: 100%;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.map-container iframe {
+    width: 100%;
+    height: 450px;
+    display: block;
+    border: 0;
+}
+
+@media (max-width: 768px) {
+    .access-info-card {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        padding: 1.5rem;
+    }
+    
+    .map-container iframe {
+        height: 350px;
+    }
+}
+
+@media (max-width: 480px) {
+    .access-info-card {
+        padding: 1rem;
+    }
+    
+    .access-label {
+        font-size: 0.9rem;
+    }
+    
+    .access-value {
+        font-size: 0.9rem;
+    }
+    
+    .map-container iframe {
+        height: 300px;
+    }
+}
+
+/* Contact セクション */
+.contact-info {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.contact-info p {
+    margin-bottom: 1.5rem;
+    font-size: 1.05rem;
+    line-height: 1.8;
+}
+
+/* 土地探していますページ */
+.land-inquiry-section {
+    padding: 4rem 0;
+}
+
+.land-inquiry-title {
+    font-size: 3rem;
+    font-weight: bold;
+    color: var(--accent-color);
+    text-align: center;
+    margin-bottom: 1rem;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", "MS PGothic", sans-serif;
+}
+
+.land-inquiry-subtitle {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--accent-color);
+    text-align: center;
+    margin-bottom: 3rem;
+    text-decoration: underline;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", "MS PGothic", sans-serif;
+}
+
+.land-inquiry-boxes {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    margin-bottom: 2rem;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.land-inquiry-box {
+    background: white;
+    border: 1px solid #e0e0e0;
+    padding: 2rem;
+    border-radius: 4px;
+}
+
+.land-inquiry-box-title {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: var(--text-color);
+    margin-bottom: 1rem;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", "MS PGothic", sans-serif;
+}
+
+.land-inquiry-box-text {
+    font-size: 1rem;
+    color: var(--text-color);
+    line-height: 1.8;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", "MS PGothic", sans-serif;
+}
+
+.land-inquiry-box-text strong {
+    font-weight: bold;
+}
+
+.land-inquiry-note {
+    text-align: center;
+    color: var(--text-color);
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-bottom: 3rem;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", "MS PGothic", sans-serif;
+}
+
+.land-inquiry-contact {
+    background: white;
+    border: 1px solid #e0e0e0;
+    padding: 2rem;
+    border-radius: 4px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.land-inquiry-contact-title {
+    font-size: 1rem;
+    color: var(--text-color);
+    margin-bottom: 1rem;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", "MS PGothic", sans-serif;
+}
+
+.land-inquiry-contact-info {
+    font-size: 1rem;
+    color: var(--text-color);
+    line-height: 1.8;
+    margin-bottom: 0.5rem;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", "MS PGothic", sans-serif;
+}
+
+.land-inquiry-email {
+    color: var(--accent-color);
+    text-decoration: none;
+}
+
+.land-inquiry-email:hover {
+    text-decoration: underline;
+}
+
+.email {
+    font-size: 1.2rem;
+    margin-top: 2rem;
+}
+
+.email a {
+    color: var(--accent-color);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.email a:hover {
+    text-decoration: underline;
+}
+
+/* フッター */
+.footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: var(--footer-color);
+    color: white;
+    padding: 0.75rem 1rem;
+    z-index: 1000;
+    box-shadow: 0 -2px 8px rgba(211, 83, 47, 0.3);
+}
+
+.footer-content {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+.footer-left {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex: 1;
+}
+
+.footer-bullet {
+    font-size: 0.875rem;
+    color: white;
+}
+
+.footer-text {
+    font-size: 0.875rem;
+    color: white;
+    white-space: nowrap;
+}
+
+.footer-text-link {
+    text-decoration: none;
+    color: white;
+    transition: opacity 0.3s;
+}
+
+.footer-text-link:hover {
+    opacity: 0.8;
+}
+
+.footer-right {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.footer-home4u-link {
+    display: inline-block;
+    text-decoration: none;
+    transition: opacity 0.3s;
+}
+
+.footer-home4u-link:hover {
+    opacity: 0.9;
+}
+
+.footer-home4u-img {
+    height: 60px;
+    width: auto;
+    display: block;
+}
+
+.footer-top-btn {
+    background-color: white;
+    color: var(--footer-color);
+    width: 50px;
+    height: 50px;
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 2px 4px rgba(211, 83, 47, 0.2);
+}
+
+.footer-top-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(211, 83, 47, 0.4);
+}
+
+.top-arrow {
+    font-size: 0.875rem;
+    color: var(--footer-color);
+    line-height: 1;
+}
+
+.top-text {
+    font-size: 0.75rem;
+    font-weight: bold;
+    color: var(--footer-color);
+    margin-top: 0.125rem;
+}
+
+/* 利用規約・プライバシーポリシーリンクセクション */
+.legal-links-section {
+    background-color: var(--bg-section);
+    padding: 2rem 0;
+    border-top: 1px solid var(--border-color);
+}
+
+.legal-links {
+    text-align: center;
+}
+
+.legal-link {
+    color: var(--text-color);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.3s;
+}
+
+.legal-link:hover {
+    color: var(--accent-color);
+    text-decoration: underline;
+}
+
+.legal-link-separator {
+    color: var(--text-light);
+    margin: 0 0.75rem;
+    font-size: 0.9rem;
+}
+
+/* 著作権表示 */
+.copyright {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 1.5rem 0;
+    text-align: center;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.copyright .container {
+    padding: 0 2rem;
+}
+
+.copyright p {
+    margin: 0;
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.9);
+    letter-spacing: 0.02em;
+    line-height: 1;
+}
+
+@media (max-width: 768px) {
+    .press-detail-title {
+        font-size: 1.5rem;
+    }
+
+    .press-detail-title-repeat {
+        font-size: 1rem;
+    }
+
+    .press-detail-title-actions {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .press-download-btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .press-share-buttons {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .copyright {
+        padding: 1rem 0;
+    }
+    
+    .copyright p {
+        font-size: 0.75rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .copyright {
+        padding: 0.75rem 0;
+    }
+    
+    .copyright p {
+        font-size: 0.7rem;
+    }
+}
+
+/* 利用規約・プライバシーポリシーページ */
+.legal-page {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem 0;
+}
+
+.legal-title {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.legal-updated {
+    text-align: center;
+    color: var(--text-light);
+    margin-bottom: 2rem;
+    font-size: 0.9rem;
+}
+
+.legal-content {
+    background: white;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    line-height: 1.8;
+}
+
+.legal-content h2 {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--accent-color);
+}
+
+.legal-content h2:first-child {
+    margin-top: 0;
+}
+
+.legal-content p {
+    margin-bottom: 1rem;
+    color: var(--text-color);
+}
+
+.legal-content ol {
+    margin-left: 2rem;
+    margin-bottom: 1rem;
+}
+
+.legal-content li {
+    margin-bottom: 0.5rem;
+    color: var(--text-color);
+}
+
+@media (max-width: 768px) {
+    .legal-title {
+        font-size: 1.5rem;
+    }
+    
+    .legal-content {
+        padding: 1.5rem;
+    }
+    
+    .legal-content h2 {
+        font-size: 1.25rem;
+    }
+}
+
+/* レスポンシブデザイン */
+@media (max-width: 768px) {
+    .container {
+        padding: 0 1rem;
+    }
+
+    .menu-toggle {
+        display: flex;
+    }
+
+    .nav-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: white;
+        flex-direction: column;
+        padding: 1rem;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        gap: 0;
+    }
+
+    .nav-menu.active {
+        display: flex;
+    }
+
+    .nav-menu li {
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .nav-menu a {
+        display: block;
+        padding: 1rem;
+    }
+
+    .logo-img {
+        height: 20px;
+    }
+
+    .hero {
+        padding: 4rem 0;
+        min-height: 400px;
+    }
+
+    .hero-title {
+        font-size: 2.5rem;
+    }
+
+    .hero-tagline {
+        font-size: 1.5rem;
+    }
+
+    .section-title {
+        font-size: 1.5rem;
+    }
+
+    .about-section::before {
+        width: 800px;
+        height: 400px;
+    }
+
+    .about-title {
+        font-size: 1.5rem;
+        margin-bottom: 2rem;
+    }
+    
+    .service-title {
+        font-size: 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .about-subtitle {
+        font-size: 0.875rem;
+    }
+
+    .service-item {
+        flex-direction: column;
+        gap: 0;
+        min-height: auto;
+    }
+
+    .service-box {
+        width: 100%;
+        padding: 1.5rem;
+    }
+
+    .service-box h3 {
+        font-size: 1.1rem;
+    }
+
+    .service-description {
+        padding: 1.5rem;
+        border-left: none;
+        border-top: 1px solid var(--border-color);
+    }
+
+    .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+
+    .project-title {
+        font-size: 1.1rem;
+    }
+
+    .info-table {
+        font-size: 0.875rem;
+    }
+
+    .info-table th,
+    .info-table td {
+        padding: 0.75rem;
+        display: block;
+    }
+
+    .info-table th {
+        width: 100%;
+        border-bottom: none;
+    }
+
+    .info-table td {
+        border-bottom: 1px solid #e0e0e0;
+    }
+
+    .footer-content {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+
+    .footer-left {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .footer-right {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .footer-home4u-img {
+        height: 50px;
+    }
+
+    /* ページネーションを小さく */
+    .press-pagination {
+        margin-top: 2rem;
+    }
+
+    .press-pagination .page-numbers {
+        padding: 0.4rem 0.7rem;
+        margin: 0 0.15rem;
+        font-size: 0.875rem;
+    }
+
+    .press-pagination .page-numbers.first,
+    .press-pagination .page-numbers.last {
+        padding: 0.4rem 0.6rem;
+        min-width: 35px;
+    }
+
+    .press-pagination .page-numbers.prev,
+    .press-pagination .page-numbers.next {
+        padding: 0.4rem 0.6rem;
+        min-width: 35px;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo-img {
+        height: 18px;
+    }
+
+    .hero {
+        padding: 3rem 0;
+        min-height: 300px;
+    }
+
+    .hero-title {
+        font-size: 2rem;
+    }
+
+    .hero-tagline {
+        font-size: 1.2rem;
+    }
+
+    .section {
+        padding: 2rem 0;
+    }
+
+    .about-section::before {
+        width: 500px;
+        height: 250px;
+    }
+
+    .about-title {
+        font-size: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .about-content {
+        max-width: 100%;
+    }
+
+    .about-content p {
+        font-size: 0.95rem;
+    }
+
+    .service-title {
+        font-size: 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .service-box {
+        width: 100%;
+        padding: 1.5rem;
+    }
+
+    .service-box h3 {
+        font-size: 1rem;
+    }
+
+    .service-description {
+        padding: 1.5rem;
+        border-left: none;
+        border-top: 1px solid var(--border-color);
+    }
+
+    .service-description p {
+        font-size: 0.95rem;
+    }
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .total-capacity-text {
+        font-size: 1rem;
+    }
+
+    .total-capacity-text strong {
+        font-size: 1.3rem;
+    }
+
+    .press-detail-title {
+        font-size: 1.5rem;
+    }
+
+    .press-detail-title-repeat {
+        font-size: 1rem;
+    }
+
+    .press-detail-title-actions {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .press-download-btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .press-share-buttons {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .modal-content {
+        width: 95%;
+        max-height: 95vh;
+    }
+
+    /* ページネーションをさらに小さく */
+    .press-pagination {
+        margin-top: 1.5rem;
+    }
+
+    .press-pagination .page-numbers {
+        padding: 0.35rem 0.6rem;
+        margin: 0 0.1rem;
+        font-size: 0.8rem;
+    }
+
+    .press-pagination .page-numbers.first,
+    .press-pagination .page-numbers.last {
+        padding: 0.35rem 0.5rem;
+        min-width: 30px;
+    }
+
+    .press-pagination .page-numbers.prev,
+    .press-pagination .page-numbers.next {
+        padding: 0.35rem 0.5rem;
+        min-width: 30px;
+    }
+
+    .modal-project-title {
+        font-size: 1.5rem;
+    }
+
+    .modal-project-image {
+        height: 200px;
+    }
+
+    .modal-project-info {
+        padding: 1.5rem;
+    }
+
+    .modal-meta-label {
+        min-width: 100px;
+        font-size: 0.9rem;
+    }
+
+    .modal-meta-value {
+        font-size: 0.9rem;
+    }
+
+    .project-image {
+        padding-top: 66.67%; /* 3:2のアスペクト比 */
+    }
+
+    .project-title {
+        font-size: 1rem;
+    }
+
+    .projects-list-btn {
+        padding: 0.875rem 2rem;
+        font-size: 1rem;
+    }
+
+    .total-capacity-text {
+        font-size: 1.2rem;
+    }
+
+    .total-capacity-text strong {
+        font-size: 1.5rem;
+    }
+
+    .group-company {
+        padding: 1.5rem;
+    }
+
+    .footer {
+        padding: 0.4rem 0.4rem;
+    }
+
+    .footer-content {
+        gap: 0.4rem;
+    }
+
+    .footer-text {
+        font-size: 0.7rem;
+    }
+
+    .footer-home4u-img {
+        height: 40px;
+    }
+
+    .footer-top-btn {
+        width: 40px;
+        height: 40px;
+    }
+
+    .top-arrow {
+        font-size: 0.7rem;
+    }
+
+    .top-text {
+        font-size: 0.6rem;
+    }
+
+    body {
+        padding-bottom: 90px; /* フッターが2行になる場合の高さを考慮 */
+    }
+
+    .footer-links {
+        padding: 0.4rem 0.5rem;
+    }
+
+    .legal-links-section {
+        padding: 1.5rem 0;
+    }
+
+    .legal-link {
+        font-size: 0.85rem;
+    }
+
+    .legal-link-separator {
+        margin: 0 0.5rem;
+        font-size: 0.85rem;
+    }
+
+    .land-inquiry-title {
+        font-size: 2rem;
+    }
+
+    .land-inquiry-subtitle {
+        font-size: 1.2rem;
+    }
+
+    .land-inquiry-boxes {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .land-inquiry-box {
+        padding: 1.5rem;
+    }
+}
+
+/* ページローディング */
+.page-loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.95);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    opacity: 1;
+    transition: opacity 0.5s ease-out;
+    pointer-events: none;
+}
+
+.page-loader.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.page-loader.hidden[style*="display: none"] {
+    display: none !important;
+}
+
+.loader-spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid rgba(211, 83, 47, 0.2);
+    border-top-color: var(--accent-color);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ページコンテンツのフェードイン */
+body.loading .main-content-wrapper {
+    opacity: 0;
+}
+
+.main-content-wrapper {
+    opacity: 1;
+    transition: opacity 0.5s ease-in;
+}
+
